@@ -1,0 +1,87 @@
+# ===================================================
+# GumballZPay Plugin Configuration
+# Plugin nạp tiền tích hợp GumballZ Hub
+# Website: https://gumballzhub.vercel.app
+# ===================================================
+
+api:
+  url: "https://gumballzhub.vercel.app"
+  secret: "gumballzpayment18082005nguyenquochung"
+  timeout_seconds: 10
+
+payment:
+  poll_interval_seconds: 5
+  poll_timeout_minutes: 10
+
+# ===================================================
+# Danh sách gói nạp (chỉ money)
+# ===================================================
+packages:
+  money_20k:
+    name: "§a§l💰 20,000 Xu"
+    description: "Nhận 20,000 xu vào tài khoản"
+    price_vnd: 20000
+    reward_type: money
+    reward_value: 20000
+
+  money_50k:
+    name: "§a§l💰 50,000 Xu"
+    description: "Nhận 50,000 xu vào tài khoản"
+    price_vnd: 50000
+    reward_type: money
+    reward_value: 50000
+
+  money_100k:
+    name: "§2§l💎 100,000 Xu (+10% bonus)"
+    description: "Nhận 110,000 xu (bonus 10%)"
+    price_vnd: 100000
+    reward_type: money
+    reward_value: 110000
+
+  money_200k:
+    name: "§b§l🔷 200,000 Xu (+20% bonus)"
+    description: "Nhận 240,000 xu (bonus 20%)"
+    price_vnd: 200000
+    reward_type: money
+    reward_value: 240000
+
+  money_500k:
+    name: "§6§l⭐ 500,000 Xu (+30% bonus)"
+    description: "Nhận 650,000 xu (bonus 30%)"
+    price_vnd: 500000
+    reward_type: money
+    reward_value: 650000
+
+# ===================================================
+# Hệ thống Auto-Rank theo tổng tiền nạp
+# Khi tổng tiền nạp đạt ngưỡng → tự động lên rank
+# required_total_vnd: tổng tiền VND cần nạp (tích lũy)
+# luckperms_group: tên nhóm trong LuckPerms
+# ===================================================
+auto-rank:
+  enabled: true
+  # Rank được cấp vĩnh viễn (permanent)
+  permanent: true
+  # Thông báo broadcast khi lên rank
+  broadcast: true
+  ranks:
+    - required_total_vnd: 50000
+      luckperms_group: "vip"
+      display_name: "§e§lVIP"
+    - required_total_vnd: 150000
+      luckperms_group: "vip_plus"
+      display_name: "§6§lVIP+"
+    - required_total_vnd: 350000
+      luckperms_group: "legend"
+      display_name: "§c§lLEGEND"
+    - required_total_vnd: 700000
+      luckperms_group: "god"
+      display_name: "§d§l✨ GOD"
+
+# ===================================================
+# Cài đặt hiển thị
+# ===================================================
+messages:
+  prefix: "§8[§bGumballZ§8] §r"
+  no_permission: "§cBạn không có quyền dùng lệnh này!"
+  player_only: "§cChỉ người chơi mới dùng được lệnh này!"

@@ -1,0 +1,20 @@
+# Maven
+target/
+.maven/
+*.class
+*.jar
+!src/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+build_output.txt

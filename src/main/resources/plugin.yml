@@ -1,0 +1,31 @@
+name: GumballZPay
+version: ${project.version}
+main: vn.gumballz.pay.GumballZPayPlugin
+description: Plugin nạp thẻ & mua rank tích hợp GumballZ Hub
+author: GumballZ
+website: https://gumballzhub.vercel.app
+api-version: "1.21"
+
+softdepend: [Vault, LuckPerms]
+
+commands:
+  napthe:
+    description: Nạp tiền hoặc mua rank qua GumballZ Hub
+    usage: /napthe [gói]
+    aliases: [nap, topup]
+  store:
+    description: Xem danh sách gói nạp tiền & rank
+    usage: /store
+    aliases: [shop, gumballz]
+  gzpay:
+    description: Lệnh quản trị GumballZPay
+    usage: /gzpay <reload|status>
+    permission: gumballzpay.admin
+
+permissions:
+  gumballzpay.use:
+    description: Cho phép dùng /napthe và /store
+    default: true
+  gumballzpay.admin:
+    description: Quyền admin GumballZPay
+    default: op
